@@ -988,7 +988,7 @@ abstract class AppL10n {
   /// No description provided for @searchTips.
   ///
   /// In en, this message translates to:
-  /// **'Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.'**
+  /// **'Search by date, album, file name or place, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.'**
   String get searchTips;
 
   /// No description provided for @searchKinds.
@@ -1020,6 +1020,60 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Years'**
   String get searchYears;
+
+  /// No description provided for @searchPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get searchPlaces;
+
+  /// No description provided for @detailPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get detailPlace;
+
+  /// No description provided for @placeSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by place'**
+  String get placeSearchTitle;
+
+  /// No description provided for @placeSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT Gallery can read where your photos were taken and name the city, so you can search for \"Haifa\" or \"Italy\". Android will ask to let it read the place inside photos. The places are worked out from a city list inside the app and kept on this phone only; nothing is sent anywhere.'**
+  String get placeSearchBody;
+
+  /// No description provided for @placeSearchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get placeSearchOn;
+
+  /// No description provided for @placeSearchRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Without access to the place inside photos, search by place stays off.'**
+  String get placeSearchRefused;
+
+  /// No description provided for @placeSearchSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads where photos were taken, on this phone only. Turning it off forgets the places.'**
+  String get placeSearchSetting;
+
+  /// No description provided for @placesReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading places: {read} of {total}'**
+  String placesReading(int read, int total);
+
+  /// No description provided for @placesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found yet. Photos carry a place only when the camera saved one.'**
+  String get placesNone;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

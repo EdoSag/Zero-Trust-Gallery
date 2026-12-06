@@ -6,6 +6,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 import '../app/account.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_library.dart';
+import '../places/place_index.dart';
 
 /// The suite's settings screen. Gallery works without an account, so with
 /// nobody signed in it shows what needs none (language, theme, photo
@@ -18,6 +19,7 @@ class GallerySettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final access = ref.watch(phoneAccessProvider).value ?? PhoneAccess.none;
+    final places = ref.watch(placeSearchProvider);
     return ZtSettingsPage(
       accountOptional: true,
       showSyncStatus: true,
@@ -42,6 +44,17 @@ class GallerySettingsPage extends ConsumerWidget {
           }),
           trailing: const Icon(Icons.open_in_new),
           onTap: () => ref.read(phoneLibraryProvider).openSettings(),
+        ),
+        SwitchListTile(
+          key: const ValueKey('placeSearchSetting'),
+          secondary: const Icon(Icons.place_outlined),
+          title: Text(l.placeSearchTitle),
+          subtitle: Text(l.placeSearchSetting),
+          value: places.enabled,
+          onChanged: (on) async {
+            final notifier = ref.read(placeSearchProvider.notifier);
+            on ? await notifier.enable() : await notifier.disable();
+          },
         ),
         ListTile(
           leading: const Icon(Icons.share_outlined),

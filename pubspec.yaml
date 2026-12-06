@@ -1,7 +1,7 @@
 name: zerotrust_gallery
 description: "Zero-Trust Gallery: your phone's photos, your encrypted account photos and end-to-end encrypted shared albums."
 publish_to: none
-version: 0.5.0+8
+version: 0.6.0+9
 
 environment:
   sdk: ^3.9.0
@@ -70,3 +70,6 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    # The city list for search by place (GeoNames, CC BY 4.0; made by
+    # tool/build_places.py).
+    - assets/places/places.tsv.gz

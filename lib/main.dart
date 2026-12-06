@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +30,19 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Account setup failed: $e');
   }
+  // The city list behind search by place, on the licences page.
+  LicenseRegistry.addLicense(
+    () => Stream.value(
+      const LicenseEntryWithLineBreaks(
+        ['GeoNames city list'],
+        'Search by place names cities from the GeoNames geographical '
+        'database (https://www.geonames.org), "cities5000" and country '
+        'names, used under the Creative Commons Attribution 4.0 License '
+        '(https://creativecommons.org/licenses/by/4.0/). The list was '
+        'shortened and reformatted for this app.',
+      ),
+    ),
+  );
   // English or Hebrew, as picked in Settings, from the first frame.
   await ZtLanguageController.preload();
   runApp(

@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../library/favourites.dart';
 import '../library/library_pages.dart';
 import '../library/trash.dart';
+import '../places/place_index.dart';
 import '../search/search_page.dart';
 import '../shared/album_sources.dart';
 import '../shared/shared_pages.dart';
@@ -21,8 +22,9 @@ import 'phone_library.dart';
 ViewerEntry phoneEntry(
   BuildContext context,
   PhoneLibrary library,
-  PhoneMedia m,
-) {
+  PhoneMedia m, {
+  String? place,
+}) {
   final l = context.l10n;
   return ViewerEntry(
     key: m.id,
@@ -37,6 +39,7 @@ ViewerEntry phoneEntry(
       if (m.isVideo && m.duration > Duration.zero)
         (l.detailLength, formatDuration(m.duration)),
       if (m.folder != null) (l.detailFolder, m.folder!),
+      if (place != null) (l.detailPlace, place),
       (l.detailWhere, l.onThisPhone),
     ],
   );
@@ -79,9 +82,18 @@ void openPhoneViewer(
   final byId = {for (final m in items) m.id: m};
   final l = context.l10n;
   bool favourite(ViewerEntry e) => ref.read(favouritesProvider).contains(e.key);
+  final places = ref.read(placeSearchProvider).places;
   Navigator.of(context).push(
     ViewerPage.route(
-      entries: [for (final m in items) phoneEntry(context, library, m)],
+      entries: [
+        for (final m in items)
+          phoneEntry(
+            context,
+            library,
+            m,
+            place: placeLabel(context, places[m.id]),
+          ),
+      ],
       initialIndex: index,
       actions: [
         ViewerAction(

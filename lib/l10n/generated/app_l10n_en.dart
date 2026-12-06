@@ -586,7 +586,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get searchTips =>
-      'Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.';
+      'Search by date, album, file name or place, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.';
 
   @override
   String get searchKinds => 'Kind';
@@ -602,4 +602,37 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get searchYears => 'Years';
+
+  @override
+  String get searchPlaces => 'Places';
+
+  @override
+  String get detailPlace => 'Place';
+
+  @override
+  String get placeSearchTitle => 'Search by place';
+
+  @override
+  String get placeSearchBody =>
+      'ZT Gallery can read where your photos were taken and name the city, so you can search for \"Haifa\" or \"Italy\". Android will ask to let it read the place inside photos. The places are worked out from a city list inside the app and kept on this phone only; nothing is sent anywhere.';
+
+  @override
+  String get placeSearchOn => 'Turn on';
+
+  @override
+  String get placeSearchRefused =>
+      'Without access to the place inside photos, search by place stays off.';
+
+  @override
+  String get placeSearchSetting =>
+      'Reads where photos were taken, on this phone only. Turning it off forgets the places.';
+
+  @override
+  String placesReading(int read, int total) {
+    return 'Reading places: $read of $total';
+  }
+
+  @override
+  String get placesNone =>
+      'No places found yet. Photos carry a place only when the camera saved one.';
 }

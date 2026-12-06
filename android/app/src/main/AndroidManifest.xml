@@ -11,10 +11,10 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32"/>
-    <!-- Not asked for: photo_manager's library declares it for the place in
-         a photo, which this app never reads. -->
-    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"
-        tools:node="remove"/>
+    <!-- The place inside photos, for search by place. Asked for only when
+         the person turns that on; the places are named and kept on the
+         phone and never sent anywhere. -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"/>
 
     <!-- allowBackup off: the phone's backup can't carry the Keystore keys the
          account data is locked with, and a restore without them breaks

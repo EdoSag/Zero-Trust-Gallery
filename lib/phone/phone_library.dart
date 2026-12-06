@@ -148,6 +148,17 @@ abstract class PhoneLibrary {
     String? relativePath,
   });
 
+  /// Whether the app may read the place inside photos (only asked for
+  /// when the person turns on search by place).
+  Future<bool> placeAccess();
+
+  /// Asks Android for the place inside photos.
+  Future<bool> requestPlaceAccess();
+
+  /// Where [m] was taken, as (latitude, longitude), or null when it
+  /// carries no place or the app may not read it.
+  Future<(double, double)?> location(PhoneMedia m);
+
   /// Lets the person pick more photos (Android 14 "some photos").
   Future<void> pickMore();
 
@@ -163,7 +174,8 @@ class MediaStoreLibrary implements PhoneLibrary {
   MediaStoreLibrary();
 
   static const _option = PermissionRequestOption(
-    // The place inside photos is never read, so not asked for.
+    // The place inside photos is only asked for when the person turns on
+    // search by place ([_placeOption]).
     androidPermission: AndroidPermission(
       type: RequestType.common,
       mediaLocation: false,
@@ -385,6 +397,49 @@ class MediaStoreLibrary implements PhoneLibrary {
         relativePath: 'Movies/ZT Gallery',
         creationDate: takenAt,
       );
+
+  /// The same access as [_option], and the place inside photos with it.
+  static const _placeOption = PermissionRequestOption(
+    androidPermission: AndroidPermission(
+      type: RequestType.common,
+      mediaLocation: true,
+    ),
+  );
+
+  @override
+  Future<bool> placeAccess() async {
+    try {
+      return _map(
+            await PhotoManager.getPermissionState(requestOption: _placeOption),
+          ) !=
+          PhoneAccess.none;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> requestPlaceAccess() async {
+    try {
+      return _map(
+            await PhotoManager.requestPermissionExtend(
+              requestOption: _placeOption,
+            ),
+          ) !=
+          PhoneAccess.none;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  @override
+  Future<(double, double)?> location(PhoneMedia m) async {
+    final at = await m.entity!.latlngAsync();
+    final lat = at?.latitude, lng = at?.longitude;
+    // Android gives 0, 0 for a photo without a place.
+    if (lat == null || lng == null || (lat == 0 && lng == 0)) return null;
+    return (lat, lng);
+  }
 
   @override
   Future<void> pickMore() => PhotoManager.presentLimited();

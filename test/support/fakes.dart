@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -16,6 +17,8 @@ import 'package:zerotrust_gallery/app/gallery_config.dart';
 import 'package:zerotrust_gallery/l10n/l10n.dart';
 import 'package:zerotrust_gallery/library/trash.dart';
 import 'package:zerotrust_gallery/phone/phone_library.dart';
+import 'package:zerotrust_gallery/places/place_index.dart';
+import 'package:zerotrust_gallery/places/place_names.dart';
 import 'package:zerotrust_gallery/shared/shared_album.dart';
 import 'package:zerotrust_gallery/shared/shared_albums.dart';
 import 'package:zerotrust_gallery/shared/shared_files.dart';
@@ -185,6 +188,32 @@ class FakePhoneLibrary implements PhoneLibrary {
   @override
   Future<void> saveVideo(File file, {required DateTime takenAt}) async =>
       saved.add('video');
+
+  /// Where photos were taken, by id.
+  Map<String, (double, double)> locations = {};
+
+  /// Whether the person lets the app read the place inside photos.
+  bool placeGranted = false;
+  bool placeAfterAsking = true;
+  int placeAsked = 0;
+
+  @override
+  Future<bool> placeAccess() async => placeGranted;
+
+  @override
+  Future<bool> requestPlaceAccess() async {
+    placeAsked++;
+    return placeGranted = placeAfterAsking;
+  }
+
+  /// How many photos were asked for their place.
+  int locationReads = 0;
+
+  @override
+  Future<(double, double)?> location(PhoneMedia m) async {
+    locationReads++;
+    return placeGranted ? locations[m.id] : null;
+  }
 
   @override
   Future<void> pickMore() async {}
@@ -421,6 +450,22 @@ class SignedOutBackend implements AccountBackend {
 
 const hebrew = Locale('he');
 
+/// A few cities, in the format of the bundled list.
+final PlaceNames testPlaces = PlaceNames.parse(
+  utf8.encode(
+    [
+      'Haifa\tחיפה\t\tIL\t32.8130\t34.9993\t0',
+      'Tel Aviv\tתל אביב-יפו\t\tIL\t32.0809\t34.7806\t1',
+      'Ramat Gan\tרמת גן\t\tIL\t32.0823\t34.8107\t0',
+      'Paris\tפריז\t\tFR\t48.8534\t2.3488\t1',
+      'Yoqne‘am ‘Illit\tיוקנעם עילית\tyoqneam illit\tIL\t32.6594\t35.1050\t0',
+      '#',
+      'FR\tFrance\tצרפת',
+      'IL\tIsrael\tישראל',
+    ].join('\n'),
+  ),
+);
+
 /// The trash of the tests that don't bring their own: an empty folder.
 final Directory _trashDir = Directory.systemTemp.createTempSync(
   'zt_gallery_trash',
@@ -437,6 +482,7 @@ Widget testApp({
   List<List<String>>? shared,
   FakeSharedAlbums? albums,
   Directory? trashDir,
+  File? placeFile,
 }) => ProviderScope(
   overrides: [
     ...overrides,
@@ -457,6 +503,11 @@ Widget testApp({
       () async => Directory.systemTemp.createTempSync('zt_gallery_share'),
     ),
     trashDirProvider.overrideWithValue(() async => trashDir ?? _trashDir),
+    placeNamesProvider.overrideWith((ref) async => testPlaces),
+    placeFileProvider.overrideWithValue(
+      () async =>
+          placeFile ?? File('${_trashDir.path}/../zt_places_unused.json'),
+    ),
   ],
   child: MaterialApp(
     theme: ZtTheme.light(accent: galleryAccent),

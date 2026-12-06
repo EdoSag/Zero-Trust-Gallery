@@ -31,6 +31,12 @@ the phone it is called **ZT Gallery**; in stores and on release pages,
   name), file name, and kind (videos, favourites), in English and
   Hebrew. It runs on the phone over what the phone already knows about
   the photos; nothing is sent anywhere.
+- **Search by place** (off until you turn it on, in search or in
+  Settings): reads where each photo was taken and names the nearest
+  city, the large city next to it and the country, so "Haifa", "חיפה"
+  or "Italy" find photos. The city list is
+  [GeoNames](https://www.geonames.org) cities5000 (CC BY 4.0), bundled
+  in the app (`tool/build_places.py` makes it).
 - **Viewer**: swipe, pinch or double-tap to zoom, play videos, details.
 - **Clean sharing**: photos leave without where, when and on which phone
   they were taken (EXIF, XMP and IPTC removed without re-compressing;
@@ -57,7 +63,10 @@ forget the password. How the keys work:
   everything that leaves the phone is encrypted on it first.
 - Shared photos leave without their hidden details (where, when and on
   which phone they were taken).
-- The place inside photos (`ACCESS_MEDIA_LOCATION`) is never asked for.
+- The place inside photos (`ACCESS_MEDIA_LOCATION`) is asked for only
+  when you turn on search by place. The city is then named on the phone
+  from a city list inside the app, and kept in the app's own storage;
+  turning the setting off forgets it. No place is ever sent anywhere.
 
 ## One account, one core
 

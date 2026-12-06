@@ -583,7 +583,7 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get searchTips =>
-      'חפשו לפי תאריך, אלבום או שם קובץ, למשל \"2024\", \"אוגוסט 2023\", \"21 בנובמבר\" או \"screenshots\". החיפוש נעשה בטלפון הזה; דבר לא נשלח לשום מקום.';
+      'חפשו לפי תאריך, אלבום, שם קובץ או מקום, למשל \"2024\", \"אוגוסט 2023\", \"21 בנובמבר\" או \"screenshots\". החיפוש נעשה בטלפון הזה; דבר לא נשלח לשום מקום.';
 
   @override
   String get searchKinds => 'סוג';
@@ -599,4 +599,37 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get searchYears => 'שנים';
+
+  @override
+  String get searchPlaces => 'מקומות';
+
+  @override
+  String get detailPlace => 'מקום';
+
+  @override
+  String get placeSearchTitle => 'חיפוש לפי מקום';
+
+  @override
+  String get placeSearchBody =>
+      'ZT Gallery יכולה לקרוא היכן צולמו התמונות ולתת שם לעיר, כך שאפשר לחפש \"חיפה\" או \"איטליה\". Android תבקש רשות לקרוא את המקום שבתוך התמונות. המקומות מחושבים מרשימת ערים שבתוך האפליקציה ונשמרים בטלפון הזה בלבד; דבר לא נשלח לשום מקום.';
+
+  @override
+  String get placeSearchOn => 'הפעלה';
+
+  @override
+  String get placeSearchRefused =>
+      'בלי גישה למקום שבתוך התמונות, החיפוש לפי מקום נשאר כבוי.';
+
+  @override
+  String get placeSearchSetting =>
+      'קוראת היכן צולמו התמונות, בטלפון הזה בלבד. כיבוי מוחק את המקומות שנקראו.';
+
+  @override
+  String placesReading(int read, int total) {
+    return 'קוראת מקומות: $read מתוך $total';
+  }
+
+  @override
+  String get placesNone =>
+      'עדיין לא נמצאו מקומות. לתמונה יש מקום רק אם המצלמה שמרה אותו.';
 }

@@ -6,6 +6,8 @@ import '../l10n/l10n.dart';
 import '../library/favourites.dart';
 import '../phone/phone_library.dart';
 import '../phone/phone_pages.dart';
+import '../places/place_index.dart';
+import '../places/place_names.dart';
 import '../ui/media_grid.dart';
 import 'photo_search.dart';
 
@@ -89,10 +91,12 @@ class _SearchPageState extends ConsumerState<SearchPage>
     final items = media.value ?? const <PhoneMedia>[];
     final searching = _text.text.trim().isNotEmpty || _dates != null;
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final places = ref.watch(placeSearchProvider);
     final results = searching
         ? PhotoSearch(
             favourites: favourites,
             now: widget.now,
+            placeOf: (m) => places.places[m.id]?.search,
           ).run(items, _text.text, from: _dates?.start, to: _dates?.end)
         : const <PhoneMedia>[];
     return PopScope(
@@ -161,6 +165,7 @@ class _SearchPageState extends ConsumerState<SearchPage>
                 AsyncData() when !searching => _Suggestions(
                   items: items,
                   hasFavourites: favourites.isNotEmpty,
+                  places: places,
                   onPick: _use,
                 ),
                 AsyncData() when results.isEmpty => Center(
@@ -212,17 +217,24 @@ class _Suggestions extends StatelessWidget {
   const _Suggestions({
     required this.items,
     required this.hasFavourites,
+    required this.places,
     required this.onPick,
   });
 
   final List<PhoneMedia> items;
   final bool hasFavourites;
+  final PlaceSearchState places;
   final ValueChanged<String> onPick;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final hebrew = Localizations.localeOf(context).languageCode == 'he';
+    final cities = PhotoSearch.top(
+      items,
+      (m) => places.places[m.id]?.cityLabel(hebrew: hebrew),
+    );
     final years = PhotoSearch.years(items).take(12).toList();
     final folders = PhotoSearch.top(items, (m) => m.folder);
     final hasVideos = items.any((m) => m.isVideo);
@@ -266,7 +278,98 @@ class _Suggestions extends StatelessWidget {
           section(l.searchYears, [for (final y in years) ('$y', '$y')]),
         if (folders.isNotEmpty)
           section(l.albumsTab, [for (final f in folders) (f, f)]),
+        if (cities.isNotEmpty)
+          section(l.searchPlaces, [for (final c in cities) (c, c)]),
+        if (places.enabled && places.reading)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.placesReading(places.read, places.total),
+                  key: const Key('placesReading'),
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 6),
+                LinearProgressIndicator(
+                  value: places.total == 0 ? null : places.read / places.total,
+                ),
+              ],
+            ),
+          ),
+        if (places.enabled && !places.reading && cities.isEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 0),
+            child: Text(l.placesNone, style: theme.textTheme.bodySmall),
+          ),
+        if (!places.enabled) const PlaceSearchOffer(),
       ],
     );
   }
 }
+
+/// Offers search by place, which is off until the person turns it on:
+/// it needs Android's access to the place inside photos.
+class PlaceSearchOffer extends ConsumerWidget {
+  const PlaceSearchOffer({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Card(
+      key: const Key('placeSearchOffer'),
+      margin: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.place_outlined, color: theme.colorScheme.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l.placeSearchTitle,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(l.placeSearchBody),
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                key: const Key('placeSearchOn'),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.maybeOf(context);
+                  final refused = l.placeSearchRefused;
+                  final on = await ref
+                      .read(placeSearchProvider.notifier)
+                      .enable();
+                  if (!on) {
+                    messenger?.showSnackBar(
+                      SnackBar(
+                        content: Text(refused),
+                        duration: const Duration(seconds: 4),
+                      ),
+                    );
+                  }
+                },
+                child: Text(l.placeSearchOn),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The place of a photo for the viewer's details, when it is known.
+String? placeLabel(BuildContext context, Place? place) =>
+    place?.label(hebrew: Localizations.localeOf(context).languageCode == 'he');
