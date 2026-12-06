@@ -141,5 +141,17 @@
   "editCantOpen": "לא ניתן לערוך את התמונה הזאת.",
   "aspectFree": "חופשי",
   "aspectOriginal": "מקורי",
-  "aspectSquare": "ריבוע"
+  "aspectSquare": "ריבוע",
+  "search": "חיפוש",
+  "searchHint": "חיפוש בתמונות",
+  "searchClear": "ניקוי",
+  "searchDates": "בחירת תאריכים",
+  "searchNothing": "לא נמצא דבר. נסו שנה, חודש, אלבום או שם קובץ.",
+  "searchFound": "{count, plural, =1{נמצא אחד} other{נמצאו {count}}}",
+  "searchTips": "חפשו לפי תאריך, אלבום או שם קובץ, למשל \"2024\", \"אוגוסט 2023\", \"21 בנובמבר\" או \"screenshots\". החיפוש נעשה בטלפון הזה; דבר לא נשלח לשום מקום.",
+  "searchKinds": "סוג",
+  "searchVideos": "סרטונים",
+  "searchVideosWord": "סרטונים",
+  "searchFavouritesWord": "מועדפים",
+  "searchYears": "שנים"
 }

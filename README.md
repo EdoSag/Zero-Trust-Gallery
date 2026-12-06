@@ -26,6 +26,11 @@ the phone it is called **ZT Gallery**; in stores and on release pages,
   the albums in your account.
 - **Account**: the photos you back up with ZT Camera's Private vault,
   decrypted on the phone. Save one back to the phone, or share it.
+- **Search** (the magnifier): by date ("2024", "august 2023", "21 nov",
+  "today", or a range picked from a calendar), album (the folder's
+  name), file name, and kind (videos, favourites), in English and
+  Hebrew. It runs on the phone over what the phone already knows about
+  the photos; nothing is sent anywhere.
 - **Viewer**: swipe, pinch or double-tap to zoom, play videos, details.
 - **Clean sharing**: photos leave without where, when and on which phone
   they were taken (EXIF, XMP and IPTC removed without re-compressing;

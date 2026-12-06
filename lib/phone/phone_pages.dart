@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../library/favourites.dart';
 import '../library/library_pages.dart';
 import '../library/trash.dart';
+import '../search/search_page.dart';
 import '../shared/album_sources.dart';
 import '../shared/shared_pages.dart';
 import '../ui/media_grid.dart';
@@ -325,7 +326,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage>
             ? selectionBar(context)
             : AppBar(
                 title: Text(l.photosTab),
-                actions: const [SettingsButton()],
+                actions: const [SearchButton(), SettingsButton()],
               ),
         body: switch ((access, media)) {
           (AsyncData(value: PhoneAccess.none), _) => const PhoneAccessNotice(),
@@ -377,7 +378,7 @@ class FoldersPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.albumsTab),
-        actions: const [SettingsButton()],
+        actions: const [SearchButton(), SettingsButton()],
       ),
       body: CustomScrollView(
         slivers: [
