@@ -139,7 +139,7 @@ class TrashStore {
   }
 
   /// Copies [source] (and its preview) in. The item is not listed until
-  /// [commit]: the phone's copy may yet stay (the person said no).
+  /// [commit].
   Future<void> copyIn(TrashedItem item, File source, Uint8List? thumb) async {
     await dir.create(recursive: true);
     await source.copy(fileOf(item).path);
@@ -299,22 +299,29 @@ class Trash extends AsyncNotifier<List<TrashedItem>> {
       }
     }
     if (copied.isEmpty) return TrashResult(moved: const {}, failed: failed);
+    // Listed before anything leaves the phone: if the app stops right
+    // after Android removed the originals, the copies are still known
+    // and stay for their 30 days. (Stopping before the answer leaves a
+    // photo both on the phone and in the trash, which loses nothing.)
+    try {
+      await store.commit(copied.values.toList());
+    } on Object {
+      for (final item in copied.values) {
+        await store.discard(item);
+      }
+      return TrashResult(moved: const {}, failed: failed + copied.length);
+    }
     Set<String> gone;
     try {
       gone = await library.delete(copied.keys.toList());
     } on Object {
       gone = const {};
     }
-    final kept = <TrashedItem>[];
-    for (final e in copied.entries) {
-      if (gone.contains(e.key.id)) {
-        kept.add(e.value);
-      } else {
-        // Still on the phone: no copy is needed.
-        await store.discard(e.value);
-      }
-    }
-    await store.commit(kept);
+    // Still on the phone (the person said no): no copy is needed.
+    await store.remove([
+      for (final e in copied.entries)
+        if (!gone.contains(e.key.id)) e.value,
+    ]);
     await ref.read(favouritesProvider.notifier).forget(gone);
     await _refresh();
     return TrashResult(moved: gone, failed: failed);
