@@ -1,7 +1,7 @@
 name: zerotrust_gallery
 description: "Zero-Trust Gallery: your phone's photos, your encrypted account photos and end-to-end encrypted shared albums."
 publish_to: none
-version: 0.3.1+6
+version: 0.4.0+7
 
 environment:
   sdk: ^3.9.0

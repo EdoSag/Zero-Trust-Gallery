@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zt_sharing_ui/zt_sharing_ui.dart';
@@ -13,6 +14,7 @@ import 'package:zerotrust_gallery/account/camera_media.dart';
 import 'package:zerotrust_gallery/app/account.dart';
 import 'package:zerotrust_gallery/app/gallery_config.dart';
 import 'package:zerotrust_gallery/l10n/l10n.dart';
+import 'package:zerotrust_gallery/library/trash.dart';
 import 'package:zerotrust_gallery/phone/phone_library.dart';
 import 'package:zerotrust_gallery/shared/shared_album.dart';
 import 'package:zerotrust_gallery/shared/shared_albums.dart';
@@ -32,6 +34,27 @@ final Uint8List testJpeg = Uint8List.fromList(
     img.Image(width: 8, height: 8)..clear(img.ColorRgb8(10, 200, 30)),
   ),
 );
+
+/// A real file holding a small JPEG, as a phone photo's file.
+File tempPhotoFile() => File(
+  '${Directory.systemTemp.createTempSync('zt_gallery_photo').path}/p.jpg',
+)..writeAsBytesSync(testJpeg);
+
+/// Lets work on real files finish in a widget test: file reads and
+/// writes only move on in real time, and what follows each of them only
+/// when the test pumps, so both take turns until things are still.
+Future<void> settleFiles(WidgetTester tester) async {
+  for (var i = 0; i < 80; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 4)),
+    );
+    await tester.pump(const Duration(milliseconds: 10));
+  }
+  await tester.pumpAndSettle();
+}
+
+/// A new empty folder for a test's trash.
+Directory tempTrashDir() => Directory.systemTemp.createTempSync('zt_trash');
 
 class FakePhoneLibrary implements PhoneLibrary {
   FakePhoneLibrary({this.items = const [], this.granted = PhoneAccess.all});
@@ -88,8 +111,14 @@ class FakePhoneLibrary implements PhoneLibrary {
   /// A video's file; null: none can be read.
   File? videoFile;
 
+  /// Every photo and video reads as this file (the trash copies it).
+  File? anyFile;
+
+  /// Whether Android's "delete these?" is answered with no.
+  bool refuseDelete = false;
+
   @override
-  Future<File?> file(PhoneMedia m) async => videoFile;
+  Future<File?> file(PhoneMedia m) async => anyFile ?? videoFile;
 
   @override
   Future<Uint8List?> bytes(PhoneMedia m) async => testJpeg;
@@ -99,6 +128,7 @@ class FakePhoneLibrary implements PhoneLibrary {
 
   @override
   Future<Set<String>> delete(List<PhoneMedia> list) async {
+    if (refuseDelete) return {};
     deleted.addAll(list.map((m) => m.id));
     items = [
       for (final m in items)
@@ -108,9 +138,49 @@ class FakePhoneLibrary implements PhoneLibrary {
     return {for (final m in list) m.id};
   }
 
+  /// The names and sizes of the photos saved with a name (edited copies).
+  final savedNames = <String>[];
+  final savedBytes = <Uint8List>[];
+
   @override
-  Future<void> savePhoto(Uint8List jpeg, {required DateTime takenAt}) async =>
-      saved.add('photo');
+  Future<void> savePhoto(
+    Uint8List jpeg, {
+    required DateTime takenAt,
+    String? name,
+  }) async {
+    saved.add('photo');
+    savedBytes.add(jpeg);
+    if (name != null) savedNames.add(name);
+  }
+
+  /// What came back from the trash: (name, folder).
+  final restored = <(String, String?)>[];
+
+  /// Whether putting files back fails.
+  bool restoreFails = false;
+
+  @override
+  Future<void> restore(
+    File file, {
+    required String name,
+    required bool isVideo,
+    required DateTime takenAt,
+    String? relativePath,
+  }) async {
+    if (restoreFails || !file.existsSync()) throw StateError('no');
+    restored.add((name, relativePath));
+    items = [
+      ...items,
+      PhoneMedia(
+        id: 'restored_${restored.length}',
+        isVideo: isVideo,
+        takenAt: takenAt,
+        name: name,
+        relativePath: relativePath,
+      ),
+    ];
+    _changes.add(null);
+  }
 
   @override
   Future<void> saveVideo(File file, {required DateTime takenAt}) async =>
@@ -179,8 +249,9 @@ PhoneMedia phoneMedia(
   takenAt: takenAt,
   width: 4000,
   height: 3000,
-  name: 'IMG_$id.jpg',
+  name: video ? 'VID_$id.mp4' : 'IMG_$id.jpg',
   folder: folder,
+  relativePath: 'DCIM/$folder/',
   duration: video ? const Duration(seconds: 7) : Duration.zero,
 );
 
@@ -350,6 +421,11 @@ class SignedOutBackend implements AccountBackend {
 
 const hebrew = Locale('he');
 
+/// The trash of the tests that don't bring their own: an empty folder.
+final Directory _trashDir = Directory.systemTemp.createTempSync(
+  'zt_gallery_trash',
+);
+
 /// One screen inside the app's theme and languages, on fakes.
 Widget testApp({
   required Widget home,
@@ -360,6 +436,7 @@ Widget testApp({
   List<Override> overrides = const [],
   List<List<String>>? shared,
   FakeSharedAlbums? albums,
+  Directory? trashDir,
 }) => ProviderScope(
   overrides: [
     ...overrides,
@@ -379,6 +456,7 @@ Widget testApp({
     outgoingDirProvider.overrideWithValue(
       () async => Directory.systemTemp.createTempSync('zt_gallery_share'),
     ),
+    trashDirProvider.overrideWithValue(() async => trashDir ?? _trashDir),
   ],
   child: MaterialApp(
     theme: ZtTheme.light(accent: galleryAccent),

@@ -42,10 +42,17 @@ class ViewerAction {
     required this.run,
     this.key,
     this.visibleFor,
+    this.iconFor,
+    this.labelFor,
   });
 
   final IconData icon;
   final String label;
+
+  /// The icon and label for one entry, when they depend on it (a filled
+  /// heart on a favourite). Null: [icon] and [label].
+  final IconData Function(ViewerEntry entry)? iconFor;
+  final String Function(ViewerEntry entry)? labelFor;
   final Future<bool> Function(BuildContext context, ViewerEntry entry) run;
   final Key? key;
 
@@ -111,7 +118,12 @@ class _ViewerPageState extends State<ViewerPage> {
   Future<void> _run(ViewerAction a) async {
     final entry = _entries[_index];
     final gone = await a.run(context, entry);
-    if (!gone || !mounted) return;
+    if (!mounted) return;
+    if (!gone) {
+      // The action may have changed how the entry shows (a favourite).
+      setState(() {});
+      return;
+    }
     setState(() {
       _entries.removeAt(_index);
       if (_index >= _entries.length) _index = _entries.length - 1;
@@ -228,9 +240,9 @@ class _ViewerPageState extends State<ViewerPage> {
                       if (a.visibleFor?.call(entry) ?? true)
                         IconButton(
                           key: a.key,
-                          tooltip: a.label,
+                          tooltip: a.labelFor?.call(entry) ?? a.label,
                           color: Colors.white,
-                          icon: Icon(a.icon),
+                          icon: Icon(a.iconFor?.call(entry) ?? a.icon),
                           onPressed: () => _run(a),
                         ),
                     IconButton(

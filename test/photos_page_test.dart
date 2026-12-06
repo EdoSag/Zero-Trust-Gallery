@@ -89,19 +89,23 @@ void main() {
     expect(shared.single.every((p) => p.endsWith('.jpg')), isTrue);
   });
 
-  testWidgets('delete removes the selected ones from the phone', (
-    tester,
-  ) async {
-    final lib = library();
-    await tester.pumpWidget(testApp(home: const PhotosPage(), library: lib));
+  testWidgets('delete moves the selected ones to the trash', (tester) async {
+    final lib = library()..anyFile = tempPhotoFile();
+    await tester.pumpWidget(
+      testApp(home: const PhotosPage(), library: lib, trashDir: tempTrashDir()),
+    );
     await tester.pumpAndSettle();
     await tester.longPress(find.byKey(const ValueKey('tile_b')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('selectionDelete')));
-    await tester.pumpAndSettle();
+    await settleFiles(tester);
     expect(lib.deleted, ['b']);
     expect(find.byKey(const ValueKey('tile_b')), findsNothing);
     expect(find.text('Photos'), findsOneWidget);
+    expect(
+      find.text('Moved to the trash. It stays there for 30 days.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('without access: explains and asks', (tester) async {
