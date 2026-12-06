@@ -158,7 +158,8 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           duration: const Duration(seconds: 4),
         ),
       );
-      navigator.pop(true);
+      // Left meanwhile: the route on top is no longer the editor.
+      if (mounted) navigator.pop(true);
     } on Object {
       if (mounted) setState(() => _saving = false);
       messenger?.showSnackBar(
@@ -174,6 +175,14 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final image = _image;
+    return PopScope(
+      // Not left while a copy is being saved.
+      canPop: !_saving,
+      child: _page(context, l, image),
+    );
+  }
+
+  Widget _page(BuildContext context, AppL10n l, ui.Image? image) {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(

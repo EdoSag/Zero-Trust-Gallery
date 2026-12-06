@@ -14,6 +14,23 @@ import 'package:zerotrust_gallery/viewer/viewer_page.dart';
 
 import 'support/fakes.dart';
 
+/// A phone library that looks at the trash at the moment Android is
+/// asked to delete.
+class _ListingLibrary extends FakePhoneLibrary {
+  _ListingLibrary(List<PhoneMedia> items, File file) : super(items: items) {
+    anyFile = file;
+  }
+
+  Future<void> Function()? onDelete;
+  int? listedAtDelete;
+
+  @override
+  Future<Set<String>> delete(List<PhoneMedia> list) async {
+    await onDelete?.call();
+    return super.delete(list);
+  }
+}
+
 void main() {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day, 10);
@@ -124,6 +141,20 @@ void main() {
         ),
         isEmpty,
       );
+    });
+
+    test('the copies are listed before anything leaves the phone', () async {
+      final lib = _ListingLibrary([phoneMedia('a', today)], tempPhotoFile());
+      final dir = tempTrashDir();
+      final c = container(lib, dir);
+      lib.onDelete = () async {
+        // What a start right now would find: the copy, kept.
+        final other = container(lib, dir);
+        lib.listedAtDelete = (await other.read(trashProvider.future)).length;
+      };
+      await c.read(trashProvider.notifier).moveToTrash([lib.items.single]);
+      expect(lib.listedAtDelete, 1);
+      expect(c.read(trashProvider).value, hasLength(1));
     });
 
     test('an unreadable photo stays on the phone', () async {
