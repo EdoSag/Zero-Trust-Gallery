@@ -948,6 +948,78 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Square'**
   String get aspectSquare;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your photos'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// No description provided for @searchDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick dates'**
+  String get searchDates;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try a year, a month, an album or a file name.'**
+  String get searchNothing;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 found} other{{count} found}}'**
+  String searchFound(int count);
+
+  /// No description provided for @searchTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.'**
+  String get searchTips;
+
+  /// No description provided for @searchKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get searchKinds;
+
+  /// No description provided for @searchVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get searchVideos;
+
+  /// No description provided for @searchVideosWord.
+  ///
+  /// In en, this message translates to:
+  /// **'videos'**
+  String get searchVideosWord;
+
+  /// No description provided for @searchFavouritesWord.
+  ///
+  /// In en, this message translates to:
+  /// **'favourites'**
+  String get searchFavouritesWord;
+
+  /// No description provided for @searchYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get searchYears;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -554,4 +554,49 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get aspectSquare => 'ריבוע';
+
+  @override
+  String get search => 'חיפוש';
+
+  @override
+  String get searchHint => 'חיפוש בתמונות';
+
+  @override
+  String get searchClear => 'ניקוי';
+
+  @override
+  String get searchDates => 'בחירת תאריכים';
+
+  @override
+  String get searchNothing => 'לא נמצא דבר. נסו שנה, חודש, אלבום או שם קובץ.';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נמצאו $count',
+      one: 'נמצא אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchTips =>
+      'חפשו לפי תאריך, אלבום או שם קובץ, למשל \"2024\", \"אוגוסט 2023\", \"21 בנובמבר\" או \"screenshots\". החיפוש נעשה בטלפון הזה; דבר לא נשלח לשום מקום.';
+
+  @override
+  String get searchKinds => 'סוג';
+
+  @override
+  String get searchVideos => 'סרטונים';
+
+  @override
+  String get searchVideosWord => 'סרטונים';
+
+  @override
+  String get searchFavouritesWord => 'מועדפים';
+
+  @override
+  String get searchYears => 'שנים';
 }

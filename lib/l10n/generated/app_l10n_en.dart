@@ -556,4 +556,50 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get aspectSquare => 'Square';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchHint => 'Search your photos';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchDates => 'Pick dates';
+
+  @override
+  String get searchNothing =>
+      'Nothing found. Try a year, a month, an album or a file name.';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count found',
+      one: '1 found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchTips =>
+      'Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.';
+
+  @override
+  String get searchKinds => 'Kind';
+
+  @override
+  String get searchVideos => 'Videos';
+
+  @override
+  String get searchVideosWord => 'videos';
+
+  @override
+  String get searchFavouritesWord => 'favourites';
+
+  @override
+  String get searchYears => 'Years';
 }

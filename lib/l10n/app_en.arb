@@ -242,5 +242,24 @@
   "editCantOpen": "This photo can't be edited.",
   "aspectFree": "Free",
   "aspectOriginal": "Original",
-  "aspectSquare": "Square"
+  "aspectSquare": "Square",
+  "search": "Search",
+  "searchHint": "Search your photos",
+  "searchClear": "Clear",
+  "searchDates": "Pick dates",
+  "searchNothing": "Nothing found. Try a year, a month, an album or a file name.",
+  "searchFound": "{count, plural, =1{1 found} other{{count} found}}",
+  "@searchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchTips": "Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.",
+  "searchKinds": "Kind",
+  "searchVideos": "Videos",
+  "searchVideosWord": "videos",
+  "searchFavouritesWord": "favourites",
+  "searchYears": "Years"
 }
