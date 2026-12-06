@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../account/account_pages.dart';
 import '../l10n/l10n.dart';
+import '../library/library_pages.dart';
 import '../phone/phone_pages.dart';
 import '../shared/join_links.dart';
 import '../shared/shared_albums.dart';
@@ -68,7 +69,7 @@ class _GalleryHomeState extends ConsumerState<GalleryHome> {
         index: tab,
         children: const [
           PhotosPage(),
-          FoldersPage(extra: [AccountAlbumsSection()]),
+          FoldersPage(extra: [LibraryShortcuts(), AccountAlbumsSection()]),
           SharingPage(),
           AccountPhotosPage(),
         ],

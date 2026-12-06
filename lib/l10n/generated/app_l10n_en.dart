@@ -389,4 +389,171 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get nothingToPick => 'Nothing to pick here.';
+
+  @override
+  String get favourites => 'Favourites';
+
+  @override
+  String get addToFavourites => 'Add to favourites';
+
+  @override
+  String get removeFromFavourites => 'Remove from favourites';
+
+  @override
+  String get noFavourites =>
+      'No favourites yet. Tap the heart on a photo to keep it here.';
+
+  @override
+  String get trash => 'Trash';
+
+  @override
+  String get moveToTrash => 'Move to trash';
+
+  @override
+  String movedToTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moved to the trash. They stay there for 30 days.',
+      one: 'Moved to the trash. It stays there for 30 days.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trashSomeFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items couldn\'t be moved to the trash and stayed on the phone.',
+      one: '1 item couldn\'t be moved to the trash and stayed on the phone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trashEmpty => 'The trash is empty';
+
+  @override
+  String get trashInfo =>
+      'Photos and videos you delete wait here for 30 days, then they are deleted for good. The trash is kept on this phone only.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get restored => 'Put back on the phone';
+
+  @override
+  String restoreFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items couldn\'t be put back. Try again.',
+      one: '1 item couldn\'t be put back. Try again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get deleteForeverTitle => 'Delete forever?';
+
+  @override
+  String deleteForeverBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'These $count items can\'t be brought back afterwards.',
+      one: 'This item can\'t be brought back afterwards.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptyTrash => 'Empty trash';
+
+  @override
+  String get emptyTrashBody =>
+      'Everything in the trash is deleted for good. This can\'t be undone.';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inTrash => 'In the trash';
+
+  @override
+  String get onThisDay => 'On this day';
+
+  @override
+  String yearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years ago',
+      one: '1 year ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get editCrop => 'Crop';
+
+  @override
+  String get editLight => 'Light';
+
+  @override
+  String get editRotate => 'Rotate';
+
+  @override
+  String get editStraighten => 'Straighten';
+
+  @override
+  String get editBrightness => 'Brightness';
+
+  @override
+  String get editContrast => 'Contrast';
+
+  @override
+  String get editSaturation => 'Colour';
+
+  @override
+  String get editReset => 'Reset';
+
+  @override
+  String get editSaveCopy => 'Save copy';
+
+  @override
+  String get editSaved => 'Saved as a new photo. The original is unchanged.';
+
+  @override
+  String get editSaveFailed => 'The photo couldn\'t be saved. Try again.';
+
+  @override
+  String get editCantOpen => 'This photo can\'t be edited.';
+
+  @override
+  String get aspectFree => 'Free';
+
+  @override
+  String get aspectOriginal => 'Original';
+
+  @override
+  String get aspectSquare => 'Square';
 }

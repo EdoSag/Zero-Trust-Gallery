@@ -11,7 +11,17 @@ the phone it is called **ZT Gallery**; in stores and on release pages,
 ## What it does
 
 - **Photos**: every photo and video on the phone, by day; pinch to show 2
-  to 6 across; select several to share or delete.
+  to 6 across; select several to share, mark as favourites or delete.
+  "On this day" shows what you took on today's date in earlier years.
+- **Favourites**: tap the heart on a photo; favourites have their own
+  page under Albums. The list is kept on the phone.
+- **Trash**: what you delete waits 30 days in the trash (under Albums)
+  and can be put back where it was. The trash is a folder inside the
+  app's own storage on the phone; nothing is uploaded.
+- **Editor**: crop (free, original, square, 4:3, 16:9), turn, straighten
+  and light (brightness, contrast, colour). Saving makes a new photo in
+  Pictures/ZT Gallery, without hidden details; the original is never
+  changed. Copies are at most 4096 pixels on their longer side.
 - **Albums**: the phone's folders (Camera, Screenshots, WhatsApp...), and
   the albums in your account.
 - **Account**: the photos you back up with ZT Camera's Private vault,
