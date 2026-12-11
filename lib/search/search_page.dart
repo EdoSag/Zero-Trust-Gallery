@@ -74,6 +74,9 @@ class _SearchPageState extends ConsumerState<SearchPage>
       context: context,
       firstDate: DateTime(first.year, first.month, first.day),
       lastDate: DateTime(now.year, now.month, now.day),
+      // Same "today" as the search itself, so the picker opens on the last
+      // month whatever the device clock says (tests pass a fixed day).
+      currentDate: DateTime(now.year, now.month, now.day),
       initialDateRange: _dates,
     );
     if (picked != null && mounted) setState(() => _dates = picked);
