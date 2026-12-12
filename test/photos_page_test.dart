@@ -81,7 +81,12 @@ void main() {
 
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const Key('selectionShare')));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
+      // The clean copies are written on real time: wait until they are
+      // handed over (up to 10 s) instead of a fixed pause a busy machine
+      // can outlast.
+      for (var i = 0; i < 200 && shared.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
     });
     await tester.pumpAndSettle();
     expect(shared, hasLength(1));
