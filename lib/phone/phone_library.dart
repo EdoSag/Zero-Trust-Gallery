@@ -29,6 +29,7 @@ class PhoneMedia {
     this.name,
     this.mime,
     this.folder,
+    this.relativePath,
     this.entity,
   });
 
@@ -47,6 +48,10 @@ class PhoneMedia {
 
   /// The phone folder it is in ("Camera", "Screenshots", "WhatsApp Images").
   final String? folder;
+
+  /// Where it sits on the phone ("DCIM/Camera/"), to put it back there
+  /// when it returns from the trash.
+  final String? relativePath;
 
   /// The MediaStore entry; null in tests.
   final AssetEntity? entity;
@@ -122,10 +127,26 @@ abstract class PhoneLibrary {
   Future<Set<String>> delete(List<PhoneMedia> items);
 
   /// Saves a photo to the phone (Pictures/ZT Gallery), taken at [takenAt].
-  Future<void> savePhoto(Uint8List jpeg, {required DateTime takenAt});
+  /// [name] is its file name; without one it is named after the time.
+  Future<void> savePhoto(
+    Uint8List jpeg, {
+    required DateTime takenAt,
+    String? name,
+  });
 
   /// Saves a video file to the phone (Movies/ZT Gallery).
   Future<void> saveVideo(File file, {required DateTime takenAt});
+
+  /// Puts a file back on the phone as it is (out of the trash): under its
+  /// old [name], in its old folder [relativePath] when Android allows
+  /// that one, otherwise in ZT Gallery's own folder.
+  Future<void> restore(
+    File file, {
+    required String name,
+    required bool isVideo,
+    required DateTime takenAt,
+    String? relativePath,
+  });
 
   /// Lets the person pick more photos (Android 14 "some photos").
   Future<void> pickMore();
@@ -251,6 +272,7 @@ class MediaStoreLibrary implements PhoneLibrary {
     folder:
         folder ??
         e.relativePath?.split('/').where((s) => s.isNotEmpty).lastOrNull,
+    relativePath: e.relativePath,
     entity: e,
   );
 
@@ -298,13 +320,62 @@ class MediaStoreLibrary implements PhoneLibrary {
       ])).toSet();
 
   @override
-  Future<void> savePhoto(Uint8List jpeg, {required DateTime takenAt}) =>
-      PhotoManager.editor.saveImage(
-        jpeg,
-        filename: 'ZT_${takenAt.millisecondsSinceEpoch}.jpg',
-        relativePath: 'Pictures/ZT Gallery',
-        creationDate: takenAt,
-      );
+  Future<void> savePhoto(
+    Uint8List jpeg, {
+    required DateTime takenAt,
+    String? name,
+  }) => PhotoManager.editor.saveImage(
+    jpeg,
+    filename: name ?? 'ZT_${takenAt.millisecondsSinceEpoch}.jpg',
+    relativePath: 'Pictures/ZT Gallery',
+    creationDate: takenAt,
+  );
+
+  /// The folder a restored file goes to: its old one when Android lets
+  /// apps write there (photos under DCIM or Pictures, videos also under
+  /// Movies), otherwise ZT Gallery's own.
+  static String restoreFolder(String? relativePath, {required bool isVideo}) {
+    final fallback = isVideo ? 'Movies/ZT Gallery' : 'Pictures/ZT Gallery';
+    final path = (relativePath ?? '').replaceAll(RegExp(r'/+$'), '');
+    if (path.isEmpty || path.contains('..')) return fallback;
+    final top = path.split('/').first;
+    const photoTops = {'DCIM', 'Pictures'};
+    const videoTops = {'DCIM', 'Pictures', 'Movies'};
+    return (isVideo ? videoTops : photoTops).contains(top) ? path : fallback;
+  }
+
+  @override
+  Future<void> restore(
+    File file, {
+    required String name,
+    required bool isVideo,
+    required DateTime takenAt,
+    String? relativePath,
+  }) async {
+    Future<void> save(String folder) => isVideo
+        ? PhotoManager.editor.saveVideo(
+            file,
+            title: name,
+            relativePath: folder,
+            creationDate: takenAt,
+          )
+        : PhotoManager.editor.saveImageWithPath(
+            file.path,
+            title: name,
+            relativePath: folder,
+            creationDate: takenAt,
+          );
+    final folder = restoreFolder(relativePath, isVideo: isVideo);
+    try {
+      await save(folder);
+    } on Object {
+      // The old folder refused it (a folder another app owns): ZT
+      // Gallery's own folder always takes it.
+      final own = restoreFolder(null, isVideo: isVideo);
+      if (folder == own) rethrow;
+      await save(own);
+    }
+  }
 
   @override
   Future<void> saveVideo(File file, {required DateTime takenAt}) =>

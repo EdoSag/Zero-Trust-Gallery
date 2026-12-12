@@ -162,5 +162,104 @@
   "addToSharedAlbum": "Add to shared album",
   "signInToShare": "Sign in with your Zero-Trust account to share albums.",
   "someone": "Someone",
-  "nothingToPick": "Nothing to pick here."
+  "nothingToPick": "Nothing to pick here.",
+  "favourites": "Favourites",
+  "addToFavourites": "Add to favourites",
+  "removeFromFavourites": "Remove from favourites",
+  "noFavourites": "No favourites yet. Tap the heart on a photo to keep it here.",
+  "trash": "Trash",
+  "moveToTrash": "Move to trash",
+  "movedToTrash": "{count, plural, =1{Moved to the trash. It stays there for 30 days.} other{{count} moved to the trash. They stay there for 30 days.}}",
+  "@movedToTrash": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashSomeFailed": "{count, plural, =1{1 item couldn't be moved to the trash and stayed on the phone.} other{{count} items couldn't be moved to the trash and stayed on the phone.}}",
+  "@trashSomeFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmpty": "The trash is empty",
+  "trashInfo": "Photos and videos you delete wait here for 30 days, then they are deleted for good. The trash is kept on this phone only.",
+  "restore": "Restore",
+  "restored": "Put back on the phone",
+  "restoreFailed": "{count, plural, =1{1 item couldn't be put back. Try again.} other{{count} items couldn't be put back. Try again.}}",
+  "@restoreFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteForever": "Delete forever",
+  "deleteForeverTitle": "Delete forever?",
+  "deleteForeverBody": "{count, plural, =1{This item can't be brought back afterwards.} other{These {count} items can't be brought back afterwards.}}",
+  "@deleteForeverBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTrash": "Empty trash",
+  "emptyTrashBody": "Everything in the trash is deleted for good. This can't be undone.",
+  "daysLeft": "{count, plural, =0{Last day} =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inTrash": "In the trash",
+  "onThisDay": "On this day",
+  "yearsAgo": "{count, plural, =1{1 year ago} other{{count} years ago}}",
+  "@yearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Edit",
+  "editCrop": "Crop",
+  "editLight": "Light",
+  "editRotate": "Rotate",
+  "editStraighten": "Straighten",
+  "editBrightness": "Brightness",
+  "editContrast": "Contrast",
+  "editSaturation": "Colour",
+  "editReset": "Reset",
+  "editSaveCopy": "Save copy",
+  "editSaved": "Saved as a new photo. The original is unchanged.",
+  "editSaveFailed": "The photo couldn't be saved. Try again.",
+  "editCantOpen": "This photo can't be edited.",
+  "aspectFree": "Free",
+  "aspectOriginal": "Original",
+  "aspectSquare": "Square",
+  "search": "Search",
+  "searchHint": "Search your photos",
+  "searchClear": "Clear",
+  "searchDates": "Pick dates",
+  "searchNothing": "Nothing found. Try a year, a month, an album or a file name.",
+  "searchFound": "{count, plural, =1{1 found} other{{count} found}}",
+  "@searchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchTips": "Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.",
+  "searchKinds": "Kind",
+  "searchVideos": "Videos",
+  "searchVideosWord": "videos",
+  "searchFavouritesWord": "favourites",
+  "searchYears": "Years"
 }

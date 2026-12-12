@@ -387,4 +387,216 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get nothingToPick => 'אין כאן מה לבחור.';
+
+  @override
+  String get favourites => 'מועדפים';
+
+  @override
+  String get addToFavourites => 'הוספה למועדפים';
+
+  @override
+  String get removeFromFavourites => 'הסרה מהמועדפים';
+
+  @override
+  String get noFavourites =>
+      'אין עדיין מועדפים. הקישו על הלב בתמונה כדי לשמור אותה כאן.';
+
+  @override
+  String get trash => 'אשפה';
+
+  @override
+  String get moveToTrash => 'העברה לאשפה';
+
+  @override
+  String movedToTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הועברו לאשפה. יישארו שם 30 יום.',
+      one: 'הועבר לאשפה. יישאר שם 30 יום.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trashSomeFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים לא הועברו לאשפה ונשארו בטלפון.',
+      one: 'פריט אחד לא הועבר לאשפה ונשאר בטלפון.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trashEmpty => 'האשפה ריקה';
+
+  @override
+  String get trashInfo =>
+      'תמונות וסרטונים שמחקתם ממתינים כאן 30 יום, ואז נמחקים לצמיתות. האשפה נשמרת בטלפון הזה בלבד.';
+
+  @override
+  String get restore => 'שחזור';
+
+  @override
+  String get restored => 'הוחזר לטלפון';
+
+  @override
+  String restoreFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים לא הוחזרו. נסו שוב.',
+      one: 'פריט אחד לא הוחזר. נסו שוב.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteForever => 'מחיקה לצמיתות';
+
+  @override
+  String get deleteForeverTitle => 'למחוק לצמיתות?';
+
+  @override
+  String deleteForeverBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'לא ניתן יהיה לשחזר את $count הפריטים האלה.',
+      one: 'לא ניתן יהיה לשחזר את הפריט הזה.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptyTrash => 'ריקון האשפה';
+
+  @override
+  String get emptyTrashBody =>
+      'כל מה שבאשפה יימחק לצמיתות. אי אפשר לבטל את הפעולה.';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נותרו $count ימים',
+      one: 'נותר יום אחד',
+      zero: 'יום אחרון',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inTrash => 'באשפה';
+
+  @override
+  String get onThisDay => 'ביום הזה';
+
+  @override
+  String yearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'לפני $count שנים',
+      two: 'לפני שנתיים',
+      one: 'לפני שנה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get edit => 'עריכה';
+
+  @override
+  String get editCrop => 'חיתוך';
+
+  @override
+  String get editLight => 'אור';
+
+  @override
+  String get editRotate => 'סיבוב';
+
+  @override
+  String get editStraighten => 'יישור';
+
+  @override
+  String get editBrightness => 'בהירות';
+
+  @override
+  String get editContrast => 'ניגודיות';
+
+  @override
+  String get editSaturation => 'צבע';
+
+  @override
+  String get editReset => 'איפוס';
+
+  @override
+  String get editSaveCopy => 'שמירת עותק';
+
+  @override
+  String get editSaved => 'נשמר כתמונה חדשה. המקור לא השתנה.';
+
+  @override
+  String get editSaveFailed => 'לא ניתן היה לשמור את התמונה. נסו שוב.';
+
+  @override
+  String get editCantOpen => 'לא ניתן לערוך את התמונה הזאת.';
+
+  @override
+  String get aspectFree => 'חופשי';
+
+  @override
+  String get aspectOriginal => 'מקורי';
+
+  @override
+  String get aspectSquare => 'ריבוע';
+
+  @override
+  String get search => 'חיפוש';
+
+  @override
+  String get searchHint => 'חיפוש בתמונות';
+
+  @override
+  String get searchClear => 'ניקוי';
+
+  @override
+  String get searchDates => 'בחירת תאריכים';
+
+  @override
+  String get searchNothing => 'לא נמצא דבר. נסו שנה, חודש, אלבום או שם קובץ.';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נמצאו $count',
+      one: 'נמצא אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchTips =>
+      'חפשו לפי תאריך, אלבום או שם קובץ, למשל \"2024\", \"אוגוסט 2023\", \"21 בנובמבר\" או \"screenshots\". החיפוש נעשה בטלפון הזה; דבר לא נשלח לשום מקום.';
+
+  @override
+  String get searchKinds => 'סוג';
+
+  @override
+  String get searchVideos => 'סרטונים';
+
+  @override
+  String get searchVideosWord => 'סרטונים';
+
+  @override
+  String get searchFavouritesWord => 'מועדפים';
+
+  @override
+  String get searchYears => 'שנים';
 }

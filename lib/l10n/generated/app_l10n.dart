@@ -720,6 +720,306 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Nothing to pick here.'**
   String get nothingToPick;
+
+  /// No description provided for @favourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favourites;
+
+  /// No description provided for @addToFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get addToFavourites;
+
+  /// No description provided for @removeFromFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFromFavourites;
+
+  /// No description provided for @noFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet. Tap the heart on a photo to keep it here.'**
+  String get noFavourites;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @moveToTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to trash'**
+  String get moveToTrash;
+
+  /// No description provided for @movedToTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Moved to the trash. It stays there for 30 days.} other{{count} moved to the trash. They stay there for 30 days.}}'**
+  String movedToTrash(int count);
+
+  /// No description provided for @trashSomeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item couldn\'t be moved to the trash and stayed on the phone.} other{{count} items couldn\'t be moved to the trash and stayed on the phone.}}'**
+  String trashSomeFailed(int count);
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty'**
+  String get trashEmpty;
+
+  /// No description provided for @trashInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and videos you delete wait here for 30 days, then they are deleted for good. The trash is kept on this phone only.'**
+  String get trashInfo;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back on the phone'**
+  String get restored;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item couldn\'t be put back. Try again.} other{{count} items couldn\'t be put back. Try again.}}'**
+  String restoreFailed(int count);
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get deleteForever;
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever?'**
+  String get deleteForeverTitle;
+
+  /// No description provided for @deleteForeverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This item can\'t be brought back afterwards.} other{These {count} items can\'t be brought back afterwards.}}'**
+  String deleteForeverBody(int count);
+
+  /// No description provided for @emptyTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get emptyTrash;
+
+  /// No description provided for @emptyTrashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the trash is deleted for good. This can\'t be undone.'**
+  String get emptyTrashBody;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day} =1{1 day left} other{{count} days left}}'**
+  String daysLeft(int count);
+
+  /// No description provided for @inTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'In the trash'**
+  String get inTrash;
+
+  /// No description provided for @onThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On this day'**
+  String get onThisDay;
+
+  /// No description provided for @yearsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year ago} other{{count} years ago}}'**
+  String yearsAgo(int count);
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @editCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get editCrop;
+
+  /// No description provided for @editLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get editLight;
+
+  /// No description provided for @editRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get editRotate;
+
+  /// No description provided for @editStraighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten'**
+  String get editStraighten;
+
+  /// No description provided for @editBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get editBrightness;
+
+  /// No description provided for @editContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast'**
+  String get editContrast;
+
+  /// No description provided for @editSaturation.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get editSaturation;
+
+  /// No description provided for @editReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get editReset;
+
+  /// No description provided for @editSaveCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Save copy'**
+  String get editSaveCopy;
+
+  /// No description provided for @editSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a new photo. The original is unchanged.'**
+  String get editSaved;
+
+  /// No description provided for @editSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn\'t be saved. Try again.'**
+  String get editSaveFailed;
+
+  /// No description provided for @editCantOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo can\'t be edited.'**
+  String get editCantOpen;
+
+  /// No description provided for @aspectFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get aspectFree;
+
+  /// No description provided for @aspectOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get aspectOriginal;
+
+  /// No description provided for @aspectSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get aspectSquare;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your photos'**
+  String get searchHint;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get searchClear;
+
+  /// No description provided for @searchDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick dates'**
+  String get searchDates;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try a year, a month, an album or a file name.'**
+  String get searchNothing;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 found} other{{count} found}}'**
+  String searchFound(int count);
+
+  /// No description provided for @searchTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by date, album or file name, for example \"2024\", \"august 2023\", \"21 nov\" or \"screenshots\". The search runs on this phone; nothing is sent anywhere.'**
+  String get searchTips;
+
+  /// No description provided for @searchKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get searchKinds;
+
+  /// No description provided for @searchVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get searchVideos;
+
+  /// No description provided for @searchVideosWord.
+  ///
+  /// In en, this message translates to:
+  /// **'videos'**
+  String get searchVideosWord;
+
+  /// No description provided for @searchFavouritesWord.
+  ///
+  /// In en, this message translates to:
+  /// **'favourites'**
+  String get searchFavouritesWord;
+
+  /// No description provided for @searchYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get searchYears;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

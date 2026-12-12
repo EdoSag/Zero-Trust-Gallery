@@ -3,7 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../editor/editor_page.dart';
 import '../l10n/l10n.dart';
+import '../library/favourites.dart';
+import '../library/library_pages.dart';
+import '../library/trash.dart';
+import '../search/search_page.dart';
 import '../shared/album_sources.dart';
 import '../shared/shared_pages.dart';
 import '../ui/media_grid.dart';
@@ -37,7 +42,33 @@ ViewerEntry phoneEntry(
   );
 }
 
-/// Opens the viewer on [items] at [index], with Share and Delete.
+/// Moves [items] to the trash and says what happened. Returns the ids
+/// that left the phone.
+Future<Set<String>> movePhoneToTrash(
+  BuildContext context,
+  WidgetRef ref,
+  List<PhoneMedia> items,
+) async {
+  final l = context.l10n;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final result = await ref.read(trashProvider.notifier).moveToTrash(items);
+  final text = result.failed > 0
+      ? l.trashSomeFailed(result.failed)
+      : result.moved.isEmpty
+      ? null
+      : l.movedToTrash(result.moved.length);
+  if (text != null) {
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(text), duration: const Duration(seconds: 4)),
+      );
+  }
+  return result.moved;
+}
+
+/// Opens the viewer on [items] at [index], with Favourite, Edit, Share
+/// and Delete (to the trash).
 void openPhoneViewer(
   BuildContext context,
   WidgetRef ref,
@@ -47,11 +78,35 @@ void openPhoneViewer(
   final library = ref.read(phoneLibraryProvider);
   final byId = {for (final m in items) m.id: m};
   final l = context.l10n;
+  bool favourite(ViewerEntry e) => ref.read(favouritesProvider).contains(e.key);
   Navigator.of(context).push(
     ViewerPage.route(
       entries: [for (final m in items) phoneEntry(context, library, m)],
       initialIndex: index,
       actions: [
+        ViewerAction(
+          key: const Key('viewerFavourite'),
+          icon: Icons.favorite_outline,
+          label: l.addToFavourites,
+          iconFor: (e) =>
+              favourite(e) ? Icons.favorite : Icons.favorite_outline,
+          labelFor: (e) =>
+              favourite(e) ? l.removeFromFavourites : l.addToFavourites,
+          run: (context, e) async {
+            await ref.read(favouritesProvider.notifier).toggle(e.key);
+            return false;
+          },
+        ),
+        ViewerAction(
+          key: const Key('viewerEdit'),
+          icon: Icons.tune,
+          label: l.edit,
+          visibleFor: (e) => !e.isVideo,
+          run: (context, e) async {
+            await Navigator.of(context).push(EditorPage.route(byId[e.key]!));
+            return false;
+          },
+        ),
         ViewerAction(
           key: const Key('viewerShare'),
           icon: Icons.share_outlined,
@@ -64,9 +119,9 @@ void openPhoneViewer(
         ViewerAction(
           key: const Key('viewerDelete'),
           icon: Icons.delete_outline,
-          label: l.delete,
+          label: l.moveToTrash,
           run: (context, e) async {
-            final gone = await library.delete([byId[e.key]!]);
+            final gone = await movePhoneToTrash(context, ref, [byId[e.key]!]);
             return gone.contains(e.key);
           },
         ),
@@ -165,8 +220,8 @@ mixin PhoneSelection<W extends ConsumerStatefulWidget> on ConsumerState<W> {
 
   List<PhoneMedia> get picked => _picked.values.toList();
 
-  /// The app bar while selecting: count, Share, Add to shared album,
-  /// Delete.
+  /// The app bar while selecting: count, Favourite, Share, Add to shared
+  /// album, Delete (to the trash).
   PreferredSizeWidget selectionBar(BuildContext context) {
     final l = context.l10n;
     return AppBar(
@@ -177,6 +232,21 @@ mixin PhoneSelection<W extends ConsumerStatefulWidget> on ConsumerState<W> {
       ),
       title: Text(l.selectedCount(selected.length)),
       actions: [
+        () {
+          final favourites = ref.watch(favouritesProvider);
+          final all = selected.every(favourites.contains);
+          return IconButton(
+            key: const Key('selectionFavourite'),
+            tooltip: all ? l.removeFromFavourites : l.addToFavourites,
+            icon: Icon(all ? Icons.favorite : Icons.favorite_outline),
+            onPressed: () async {
+              await ref
+                  .read(favouritesProvider.notifier)
+                  .setAll(selected.toList(), favourite: !all);
+              clearSelection();
+            },
+          );
+        }(),
         IconButton(
           key: const Key('selectionShare'),
           tooltip: l.share,
@@ -197,11 +267,11 @@ mixin PhoneSelection<W extends ConsumerStatefulWidget> on ConsumerState<W> {
         ),
         IconButton(
           key: const Key('selectionDelete'),
-          tooltip: l.delete,
+          tooltip: l.moveToTrash,
           icon: const Icon(Icons.delete_outline),
           onPressed: () async {
-            await ref.read(phoneLibraryProvider).delete(picked);
-            clearSelection();
+            await movePhoneToTrash(context, ref, picked);
+            if (mounted) clearSelection();
           },
         ),
       ],
@@ -245,6 +315,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage>
     final access = ref.watch(phoneAccessProvider);
     final media = ref.watch(phoneMediaProvider);
     final library = ref.watch(phoneLibraryProvider);
+    final favourites = ref.watch(favouritesProvider);
     return PopScope(
       canPop: selected.isEmpty,
       onPopInvokedWithResult: (didPop, _) {
@@ -255,7 +326,7 @@ class _PhotosPageState extends ConsumerState<PhotosPage>
             ? selectionBar(context)
             : AppBar(
                 title: Text(l.photosTab),
-                actions: const [SettingsButton()],
+                actions: const [SearchButton(), SettingsButton()],
               ),
         body: switch ((access, media)) {
           (AsyncData(value: PhoneAccess.none), _) => const PhoneAccessNotice(),
@@ -272,11 +343,16 @@ class _PhotosPageState extends ConsumerState<PhotosPage>
             thumbnail: (m) => library.thumbnail(m),
             isVideo: (m) => m.isVideo,
             durationOf: (m) => m.duration,
+            isFavourite: (m) => favourites.contains(m.id),
             selected: selected,
             onSelect: toggle,
-            header: access.value == PhoneAccess.some
-                ? const _SomePhotosBar()
-                : null,
+            header: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (access.value == PhoneAccess.some) const _SomePhotosBar(),
+                MemoriesStrip(items: value),
+              ],
+            ),
             onOpen: (sorted, i) => openPhoneViewer(context, ref, sorted, i),
           ),
           (_, AsyncError()) => Center(child: Text(l.photosCantLoad)),
@@ -302,7 +378,7 @@ class FoldersPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.albumsTab),
-        actions: const [SettingsButton()],
+        actions: const [SearchButton(), SettingsButton()],
       ),
       body: CustomScrollView(
         slivers: [
@@ -420,6 +496,7 @@ class _FolderPageState extends ConsumerState<FolderPage>
   Widget build(BuildContext context) {
     final media = ref.watch(folderMediaProvider(widget.folder));
     final library = ref.watch(phoneLibraryProvider);
+    final favourites = ref.watch(favouritesProvider);
     return PopScope(
       canPop: selected.isEmpty,
       onPopInvokedWithResult: (didPop, _) {
@@ -437,6 +514,7 @@ class _FolderPageState extends ConsumerState<FolderPage>
             thumbnail: (m) => library.thumbnail(m),
             isVideo: (m) => m.isVideo,
             durationOf: (m) => m.duration,
+            isFavourite: (m) => favourites.contains(m.id),
             selected: selected,
             onSelect: toggle,
             onOpen: (sorted, i) => openPhoneViewer(context, ref, sorted, i),

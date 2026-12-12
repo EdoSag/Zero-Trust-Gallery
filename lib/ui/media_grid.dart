@@ -99,6 +99,7 @@ class MediaGrid<T> extends ConsumerStatefulWidget {
     this.onSelect,
     this.header,
     this.controller,
+    this.isFavourite,
   });
 
   final List<T> items;
@@ -118,6 +119,9 @@ class MediaGrid<T> extends ConsumerStatefulWidget {
   /// Shown above the first day (a notice, the "pick more" bar).
   final Widget? header;
   final ScrollController? controller;
+
+  /// Whether an item carries the small heart of a favourite.
+  final bool Function(T)? isFavourite;
 
   @override
   ConsumerState<MediaGrid<T>> createState() => _MediaGridState<T>();
@@ -208,6 +212,7 @@ class _MediaGridState<T> extends ConsumerState<MediaGrid<T>> {
                 image: widget.thumbnail(item),
                 video: widget.isVideo?.call(item) ?? false,
                 duration: widget.durationOf?.call(item),
+                favourite: widget.isFavourite?.call(item) ?? false,
                 selecting: selecting,
                 selected: isSelected,
                 onTap: selecting && widget.onSelect != null
@@ -247,10 +252,12 @@ class _Tile extends StatelessWidget {
     required this.onTap,
     this.onLongPress,
     this.duration,
+    this.favourite = false,
   });
 
   final ImageProvider image;
   final bool video;
+  final bool favourite;
   final Duration? duration;
   final bool selecting;
   final bool selected;
@@ -313,6 +320,18 @@ class _Tile extends StatelessWidget {
                       shadows: [Shadow(blurRadius: 4)],
                     ),
                   ],
+                ),
+              ),
+            if (favourite)
+              const PositionedDirectional(
+                bottom: 4,
+                start: 4,
+                child: Icon(
+                  Icons.favorite,
+                  key: Key('favouriteBadge'),
+                  color: Colors.white,
+                  size: 16,
+                  shadows: [Shadow(blurRadius: 4)],
                 ),
               ),
             if (selecting)
