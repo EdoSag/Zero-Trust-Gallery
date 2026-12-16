@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:zt_sharing_ui/zt_sharing_ui.dart';
+import 'package:zt_suite_items/zt_suite_items.dart' show CameraMedia;
 
 import '../account/account_pages.dart';
 import '../account/account_photos.dart';
-import '../account/camera_media.dart';
 import '../app/account.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_library.dart';

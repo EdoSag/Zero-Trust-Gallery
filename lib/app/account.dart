@@ -2,58 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
-
-import 'email_links.dart';
-
-/// Every Supabase auth event (sign-in, sign-out, password-recovery link).
-/// Empty when the account could not be set up (no network config): the
-/// phone's photos then simply show without one.
-final authChangesProvider = StreamProvider<AuthState>((ref) {
-  try {
-    return Supabase.instance.client.auth.onAuthStateChange;
-  } on Object {
-    return const Stream.empty();
-  }
-});
 
 /// Whether someone is signed in. Signing in adds the account's photos and
 /// shared albums: the phone's photos work the same without it.
-final signedInProvider = Provider<bool>((ref) {
-  ref.watch(authChangesProvider);
-  try {
-    return ref.watch(accountServiceProvider).currentUserId != null;
-  } on Object {
-    return false;
-  }
-});
-
-/// True after the user opens a "reset password" email link, until they
-/// finish `ZtResetPasswordScreen`.
-final passwordRecoveryProvider = NotifierProvider<PasswordRecovery, bool>(
-  PasswordRecovery.new,
+final signedInProvider = Provider<bool>(
+  (ref) => ref.watch(ztSignedInUserIdProvider) != null,
 );
-
-class PasswordRecovery extends Notifier<bool> {
-  @override
-  bool build() {
-    ref.listen(authChangesProvider, (_, next) {
-      if (next.value?.event == AuthChangeEvent.passwordRecovery) {
-        EmailLinks.takeRecovery();
-        state = true;
-      }
-    });
-    // Opened from the link: the sign-in may have happened before this
-    // listened.
-    return EmailLinks.takeRecovery();
-  }
-
-  void done() {
-    EmailLinks.takeRecovery();
-    state = false;
-  }
-}
 
 /// A sign-in that still has to show its new recovery key (new account, or
 /// a password reset) before the vault opens.
@@ -92,8 +47,9 @@ void unlockVault(WidgetRef ref, Uint8List dek, {required bool legacyDek}) => ref
 
 void openForgotPassword(BuildContext context) => Navigator.of(context).push(
   MaterialPageRoute<void>(
-    builder: (_) =>
-        ZtForgotPasswordScreen(redirectTo: EmailLinks.passwordReset),
+    builder: (_) => ZtForgotPasswordScreen(
+      redirectTo: ZtEmailLinks.passwordResetFor('gallery'),
+    ),
   ),
 );
 
@@ -106,7 +62,7 @@ class GallerySignInPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Stack(
     children: [
       ZtSignInScreen(
-        emailRedirectTo: EmailLinks.confirmed,
+        emailRedirectTo: ZtEmailLinks.confirmed,
         onForgotPassword: () => openForgotPassword(context),
         onUnlocked: (result) {
           openVault(ref, result);

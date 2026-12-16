@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
+import 'package:zt_suite_items/zt_suite_items.dart' show CameraMedia;
 
 import '../account/account_photos.dart';
-import '../account/camera_media.dart';
 import '../phone/phone_library.dart';
 import '../viewer/share_out.dart';
 import 'shared_albums.dart';

@@ -7,10 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:zero_trust_core/testing.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zt_sharing_ui/zt_sharing_ui.dart';
+import 'package:zt_suite_items/zt_suite_items.dart'
+    show CameraAlbum, CameraMedia;
 import 'package:zerotrust_gallery/account/account_photos.dart';
-import 'package:zerotrust_gallery/account/camera_media.dart';
 import 'package:zerotrust_gallery/app/account.dart';
 import 'package:zerotrust_gallery/app/gallery_config.dart';
 import 'package:zerotrust_gallery/l10n/l10n.dart';
@@ -408,17 +410,6 @@ class FakeSharingName extends ZtSharingName {
   Future<void> save(String name) async => this.name = name;
 }
 
-/// Nobody is signed in, which is how Gallery starts.
-class SignedOutBackend implements AccountBackend {
-  @override
-  String? get currentUserId => null;
-  @override
-  String? get currentEmail => null;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
 const hebrew = Locale('he');
 
 /// The trash of the tests that don't bring their own: an empty folder.
@@ -445,8 +436,9 @@ Widget testApp({
     ztSharingNameProvider.overrideWith(FakeSharingName.new),
     ztAppConfigProvider.overrideWithValue(galleryAppConfig),
     ztPreferencesStoreProvider.overrideWithValue(InMemoryPreferencesStore()),
+    // Nobody is signed in, which is how Gallery starts.
     accountServiceProvider.overrideWithValue(
-      AccountService(SignedOutBackend()),
+      AccountService(FakeAccountBackend(), params: fastKdf),
     ),
     phoneLibraryProvider.overrideWithValue(library ?? FakePhoneLibrary()),
     accountPhotoStoreProvider.overrideWithValue(account ?? FakeAccountStore()),

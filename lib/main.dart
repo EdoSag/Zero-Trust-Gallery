@@ -7,10 +7,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import 'account/account_photos.dart';
-import 'app/email_links.dart';
 import 'app/gallery_config.dart';
 import 'app/gallery_gate.dart';
 import 'l10n/l10n.dart';
+import 'shared/join_links.dart';
 import 'shared/shared_album.dart';
 import 'viewer/share_out.dart';
 
@@ -25,7 +25,8 @@ Future<void> main() async {
       url: dotenv.env['SUPABASE_URL']!,
       publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
     );
-    unawaited(EmailLinks.listen());
+    // Reset links, and shared album invites (JoinLinks).
+    unawaited(ZtEmailLinks.listen(handlers: const [JoinLinks.handle]));
   } on Object catch (e) {
     debugPrint('Account setup failed: $e');
   }

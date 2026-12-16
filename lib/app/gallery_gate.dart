@@ -68,10 +68,10 @@ class _GalleryGateState extends ConsumerState<GalleryGate>
       );
     }
 
-    if (ref.watch(passwordRecoveryProvider)) {
+    if (ref.watch(ztPasswordRecoveryProvider)) {
       return ZtResetPasswordScreen(
         onUnlocked: (result) {
-          ref.read(passwordRecoveryProvider.notifier).done();
+          ref.read(ztPasswordRecoveryProvider.notifier).done();
           openVault(ref, result);
         },
       );

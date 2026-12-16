@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zerotrust_gallery/account/account_pages.dart';
-import 'package:zerotrust_gallery/account/camera_media.dart';
 import 'package:zerotrust_gallery/app/account.dart';
 import 'package:zerotrust_gallery/phone/phone_pages.dart';
 import 'package:zerotrust_gallery/ui/gallery_home.dart';
 import 'package:zerotrust_gallery/viewer/viewer_page.dart';
+import 'package:zt_suite_items/zt_suite_items.dart' show CameraAlbum;
 
 import 'support/fakes.dart';
 
