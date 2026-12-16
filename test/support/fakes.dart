@@ -436,6 +436,11 @@ Widget testApp({
     ztSharingNameProvider.overrideWith(FakeSharingName.new),
     ztAppConfigProvider.overrideWithValue(galleryAppConfig),
     ztPreferencesStoreProvider.overrideWithValue(InMemoryPreferencesStore()),
+    // The gate asks whether data is kept on this device only: never in
+    // Gallery, and the phone's key store isn't there in tests.
+    ztLocalVaultProvider.overrideWithValue(
+      LocalVault(keyStore: InMemoryLocalVaultKeyStore()),
+    ),
     // Nobody is signed in, which is how Gallery starts.
     accountServiceProvider.overrideWithValue(
       AccountService(FakeAccountBackend(), params: fastKdf),
