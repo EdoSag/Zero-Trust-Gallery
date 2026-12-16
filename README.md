@@ -91,8 +91,8 @@ Settings > Appearance > Language.
   the same account, lock, settings and look as every Zero-Trust app.
 - `ZtAppConfig(appId: 'gallery', dataAppId: 'camera')`: Gallery opens the
   same synced items (`camera_media`, `camera_album`) and encrypted files as
-  ZT Camera, with the same keys. Keep `lib/account/camera_media.dart` in
-  step with Camera's `lib/private_vault/vault_backup.dart`.
+  ZT Camera, with the same keys. Both read them through the core's
+  `zt_suite_items` (`CameraMedia`, `CameraAlbum`).
 - Shared albums are core Z24 shared spaces (`app: 'gallery'`), one per
   album: an `album` item names it and each photo is an item
   `photo/<owner>/<id>` (`gallerySpacePolicy` makes it its owner's alone).

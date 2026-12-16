@@ -139,6 +139,36 @@ void main() {
     );
   });
 
+  test('the link listener in the core hands invites here, never reset '
+      'links', () async {
+    addTearDown(() => JoinLinks.pending.value = null);
+    addTearDown(ZtEmailLinks.debugReset);
+    final verified = <String>[];
+    await ZtEmailLinks.listen(
+      handlers: const [JoinLinks.handle],
+      source: _NoLinks(),
+      verifyRecovery: (token) async => verified.add(token),
+      onWeb: false,
+    );
+    // Another app's invite is left alone.
+    await ZtEmailLinks.handle('https://zerotrust.bz/join/notes#zt1.x');
+    expect(JoinLinks.pending.value, isNull);
+    // A reset link signs in for recovery and is not an invite.
+    await ZtEmailLinks.handle(
+      'https://zerotrust.bz/auth/gallery/#token_hash=t1&type=recovery',
+    );
+    expect(verified, ['t1']);
+    expect(JoinLinks.pending.value, isNull);
+    // Gallery's invite waits for the home screen.
+    const link = 'https://zerotrust.bz/join/gallery#zt1.gallery.ghi';
+    await ZtEmailLinks.handle(link);
+    expect(JoinLinks.pending.value, link);
+    expect(
+      ZtEmailLinks.passwordResetFor('gallery'),
+      'https://zerotrust.bz/auth/gallery/',
+    );
+  });
+
   testWidgets('an invite opened from a link opens the Sharing tab and the '
       'join page with the link filled in', (tester) async {
     const link = 'https://zerotrust.bz/join/gallery#zt1.gallery.abc';
@@ -167,4 +197,13 @@ void main() {
     expect(JoinLinks.pending.value, link);
     expect(find.byKey(const Key('sharingSignIn')), findsOneWidget);
   });
+}
+
+/// No link opened the app, and none arrives.
+class _NoLinks implements ZtLinkSource {
+  @override
+  Future<String?> initialLink() async => null;
+
+  @override
+  Stream<String> get links => const Stream.empty();
 }

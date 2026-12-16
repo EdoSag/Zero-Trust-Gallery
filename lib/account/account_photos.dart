@@ -7,8 +7,8 @@ import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
-
-import 'camera_media.dart';
+import 'package:zt_suite_items/zt_suite_items.dart'
+    show CameraAlbum, CameraMedia, cameraAlbumCollection, cameraMediaCollection;
 
 /// The account's photos and albums: the items ZT Camera (and later Gallery)
 /// backs up. The files are encrypted attachments; their keys are inside the
