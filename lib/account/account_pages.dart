@@ -187,11 +187,7 @@ class AccountPhotosPage extends ConsumerWidget {
               body: l.accountSignedOutBody,
               action: FilledButton(
                 key: const Key('accountSignIn'),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const GallerySignInPage(),
-                  ),
-                ),
+                onPressed: () => askToSignIn(context, ref),
                 child: Text(l.signIn),
               ),
             )

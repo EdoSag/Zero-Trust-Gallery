@@ -1,9 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import 'account/account_photos.dart';
@@ -14,35 +11,32 @@ import 'shared/join_links.dart';
 import 'shared/shared_album.dart';
 import 'viewer/share_out.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  // The Zero-Trust account is optional here: the phone's photos show
-  // without it. Signing in adds the account's photos and shared albums.
-  // A failure here must not keep the photos away.
-  try {
-    await dotenv.load(fileName: '.env');
-    await Supabase.initialize(
-      url: dotenv.env['SUPABASE_URL']!,
-      publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
-    );
-    // Reset links, and shared album invites (JoinLinks).
-    unawaited(ZtEmailLinks.listen(handlers: const [JoinLinks.handle]));
-  } on Object catch (e) {
-    debugPrint('Account setup failed: $e');
-  }
-  // English or Hebrew, as picked in Settings, from the first frame.
-  await ZtLanguageController.preload();
-  runApp(
-    ProviderScope(
-      overrides: [
-        ztAppConfigProvider.overrideWithValue(galleryAppConfig),
-        // Only owners rename an album; each photo is its adder's alone.
-        ztSpacePolicyProvider.overrideWithValue(gallerySpacePolicy),
-      ],
-      child: const ZeroTrustGalleryApp(),
-    ),
-  );
-}
+/// The core's start (ztRunApp): the language picked in Settings, then the
+/// account server and the links that open the app (reset links, and
+/// shared album invites for [JoinLinks]), before the first screen.
+///
+/// The Zero-Trust account is optional here: the phone's photos show
+/// without it. Signing in adds the account's photos and shared albums. A
+/// failure to reach the account's set-up must not keep the photos away
+/// (`needsServer: false`).
+Future<void> main() => ztRunApp(
+  config: galleryAppConfig,
+  needsServer: false,
+  beforeStart: () async {
+    try {
+      await dotenv.load(fileName: '.env');
+    } on Object catch (e) {
+      debugPrint('Account setup failed: $e');
+    }
+  },
+  server: () => ZtServer.fromEnv(dotenv.env),
+  linkHandlers: const [JoinLinks.handle],
+  overrides: [
+    // Only owners rename an album; each photo is its adder's alone.
+    ztSpacePolicyProvider.overrideWithValue(gallerySpacePolicy),
+  ],
+  app: const ZeroTrustGalleryApp(),
+);
 
 class ZeroTrustGalleryApp extends ConsumerStatefulWidget {
   const ZeroTrustGalleryApp({super.key, this.home = const GalleryGate()});
@@ -88,27 +82,10 @@ class _ZeroTrustGalleryAppState extends ConsumerState<ZeroTrustGalleryApp>
   }
 
   @override
-  Widget build(BuildContext context) => ZtThemeBuilder(
-    builder: (context, theme, darkTheme, mode) => MaterialApp(
-      // On-device task switcher label; the store name is Zero-Trust Gallery.
-      title: 'ZT Gallery',
-      theme: theme,
-      darkTheme: darkTheme,
-      themeMode: mode,
-      // English (default) or Hebrew, from Settings → Appearance → Language.
-      locale: ref.watch(ztLanguageProvider),
-      supportedLocales: ZtLanguages.supported,
-      localizationsDelegates: const [
-        AppL10n.delegate,
-        ...ZtLanguages.delegates,
-      ],
-      home: ZtSignInHandoffScope(child: widget.home),
-      // Any touch on any screen counts as activity for auto-lock.
-      builder: (context, child) => Listener(
-        onPointerDown: (_) =>
-            ref.read(vaultControllerProvider.notifier).touch(),
-        child: child,
-      ),
-    ),
+  Widget build(BuildContext context) => ZtAppFrame(
+    // On-device task switcher label; the store name is Zero-Trust Gallery.
+    title: 'ZT Gallery',
+    localizationsDelegates: const [AppL10n.delegate],
+    home: widget.home,
   );
 }

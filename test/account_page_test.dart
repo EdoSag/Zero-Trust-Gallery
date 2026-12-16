@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_gallery/account/account_pages.dart';
-import 'package:zerotrust_gallery/app/account.dart';
+import 'package:zerotrust_gallery/app/gallery_gate.dart';
 import 'package:zerotrust_gallery/phone/phone_pages.dart';
 import 'package:zerotrust_gallery/ui/gallery_home.dart';
 import 'package:zerotrust_gallery/viewer/viewer_page.dart';
@@ -27,13 +28,19 @@ void main() {
   );
 
   testWidgets('signed out: explains and offers sign-in', (tester) async {
-    await tester.pumpWidget(testApp(home: const AccountPhotosPage()));
+    await tester.pumpWidget(
+      testApp(home: const GalleryGate(home: AccountPhotosPage())),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Your encrypted photos'), findsOneWidget);
     await tester.tap(find.byKey(const Key('accountSignIn')));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byType(GallerySignInPage), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(ZtSignInScreen), findsOneWidget);
+    // Its close button goes back to the photos, still signed out.
+    await tester.tap(find.byTooltip('Close').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(ZtSignInScreen), findsNothing);
+    expect(find.text('Your encrypted photos'), findsOneWidget);
   });
 
   testWidgets('signed in: the account photos by day, previews decrypted', (

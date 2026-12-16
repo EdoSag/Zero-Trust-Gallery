@@ -326,11 +326,7 @@ class SharingPage extends ConsumerWidget {
               body: l.sharedSignedOutBody,
               action: FilledButton(
                 key: const Key('sharingSignIn'),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const GallerySignInPage(),
-                  ),
-                ),
+                onPressed: () => askToSignIn(context, ref),
                 child: Text(l.signIn),
               ),
             )
