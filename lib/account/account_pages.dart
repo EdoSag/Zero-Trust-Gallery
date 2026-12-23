@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zt_suite_items/zt_suite_items.dart'
+    show CameraAlbum, CameraMedia;
 
 import '../app/account.dart';
 import '../l10n/l10n.dart';
@@ -14,7 +16,6 @@ import '../ui/settings_button.dart';
 import '../viewer/share_out.dart';
 import '../viewer/viewer_page.dart';
 import 'account_photos.dart';
-import 'camera_media.dart';
 
 /// No preview: decoding it fails, and the grid shows an icon instead.
 final _noPreview = MemoryImage(Uint8List(0));
@@ -186,11 +187,7 @@ class AccountPhotosPage extends ConsumerWidget {
               body: l.accountSignedOutBody,
               action: FilledButton(
                 key: const Key('accountSignIn'),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const GallerySignInPage(),
-                  ),
-                ),
+                onPressed: () => askToSignIn(context, ref),
                 child: Text(l.signIn),
               ),
             )

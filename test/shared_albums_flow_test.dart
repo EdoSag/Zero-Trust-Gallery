@@ -2,20 +2,20 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zero_trust_core/testing.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_gallery/app/gallery_config.dart';
 import 'package:zerotrust_gallery/shared/shared_album.dart';
 import 'package:zerotrust_gallery/shared/shared_albums.dart';
 import 'package:zerotrust_gallery/shared/shared_files.dart';
 
-import 'support/fake_sync_backend.dart';
 import 'support/fakes.dart';
 
 const alice = '00000000-0000-4000-8000-00000000000a';
 const bob = '00000000-0000-4000-8000-00000000000b';
 
 class _Account extends AccountService {
-  _Account(this.id) : super(SignedOutBackend());
+  _Account(this.id) : super(FakeAccountBackend());
   final String id;
   @override
   String? get currentUserId => id;
@@ -58,9 +58,8 @@ void main() {
           InMemoryPreferencesStore(),
         ),
         accountServiceProvider.overrideWithValue(_Account(userId)),
-        ztSyncBackendProvider.overrideWithValue(
-          FakeSyncBackend()..serverNow = () => DateTime.now().toUtc(),
-        ),
+        // The core's fake keeps the real time as the server's clock.
+        ztSyncBackendProvider.overrideWithValue(FakeSyncBackend()),
         ztDeviceIdStoreProvider.overrideWithValue(InMemoryDeviceIdStore()),
         ztLocalStoreProvider.overrideWith((ref) async {
           final appKey = ref.watch(

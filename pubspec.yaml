@@ -1,7 +1,7 @@
 name: zerotrust_gallery
 description: "Zero-Trust Gallery: your phone's photos, your encrypted account photos and end-to-end encrypted shared albums."
 publish_to: none
-version: 0.5.0+8
+version: 0.5.1+9
 
 environment:
   sdk: ^3.9.0
@@ -19,28 +19,32 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # Shared account, keys, sync, settings and look of every Zero-Trust app.
-  # Core PR #73 (feat/companion-app-data-and-shared-album-files): dataAppId,
-  # so Gallery opens ZT Camera's photos, and shared album files. Move to the
-  # Dev merge commit once it is in, then to the next tag. Never add
-  # cryptography_flutter: it breaks the core's key derivation.
+  # dataAppId, so Gallery opens ZT Camera's photos, and shared album files.
+  # Never add cryptography_flutter: it breaks the core's key derivation.
   zero_trust_core:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zero_trust_core
-      # The Core 1.3.0 commit. zt_sharing_ui reaches the core by this
-      # commit, and pub needs both to name the core the same way.
-      ref: c1aafc081be6947a727c91726ad5e03f25193e30  # v1.3.0
+      # The Core 1.4.0 commit. zt_sharing_ui and zt_suite_items reach the
+      # core by this commit, and pub needs all of them to name the core the
+      # same way.
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
   # Shared albums: invite by link or QR, join, members (Z24 shared spaces).
   # Same repository and commit as zero_trust_core.
   zt_sharing_ui:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_sharing_ui
-      ref: c1aafc081be6947a727c91726ad5e03f25193e30  # v1.3.0
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+  # ZT Camera's vault items (CameraMedia), read with Camera's keys. Same
+  # repository and commit as zero_trust_core.
+  zt_suite_items:
+    git:
+      url: https://github.com/EdoSag/Zero-Trust-Core.git
+      path: packages/zt_suite_items
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
   flutter_riverpod: ^3.5.0
   supabase_flutter: ^2.9.0
-  # Reset links from account emails (EmailLinks).
-  app_links: ">=6.4.0 <8.0.0"
   flutter_dotenv: ^6.0.1
   intl: any
   url_launcher: ^6.3.1
@@ -60,7 +64,7 @@ dev_dependencies:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_release_checks
-      ref: c1aafc081be6947a727c91726ad5e03f25193e30  # v1.3.0
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0

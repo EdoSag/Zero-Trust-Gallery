@@ -91,8 +91,8 @@ Settings > Appearance > Language.
   the same account, lock, settings and look as every Zero-Trust app.
 - `ZtAppConfig(appId: 'gallery', dataAppId: 'camera')`: Gallery opens the
   same synced items (`camera_media`, `camera_album`) and encrypted files as
-  ZT Camera, with the same keys. Keep `lib/account/camera_media.dart` in
-  step with Camera's `lib/private_vault/vault_backup.dart`.
+  ZT Camera, with the same keys. Both read them through the core's
+  `zt_suite_items` (`CameraMedia`, `CameraAlbum`).
 - Shared albums are core Z24 shared spaces (`app: 'gallery'`), one per
   album: an `album` item names it and each photo is an item
   `photo/<owner>/<id>` (`gallerySpacePolicy` makes it its owner's alone).
@@ -155,6 +155,14 @@ keystore shared by all Zero-Trust apps.
   [zerotrust.bz/security](https://zerotrust.bz/security/).
 - [Privacy policy](https://zerotrust.bz/privacy/) and
   [terms](https://zerotrust.bz/terms/).
+
+## Support the project
+
+The Zero-Trust apps are free and open source, built by one developer. If they're
+useful to you, you can sponsor the work on
+[GitHub Sponsors](https://github.com/sponsors/EdoSag), once or every month.
+Sponsoring is a thank-you, not a purchase: it doesn't unlock features or change
+your account. More on [zerotrust.bz/support](https://zerotrust.bz/support/#sponsor).
 
 ## License
 
