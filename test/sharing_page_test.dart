@@ -179,6 +179,45 @@ void main() {
     expect(albums.renamed, ['Paris']);
   });
 
+  testWidgets('the album name (the suite dialog) is trimmed, never empty, '
+      'at most 80 characters', (tester) async {
+    final albums = trip();
+    await tester.pumpWidget(
+      testApp(
+        home: const SharedAlbumPage(spaceId: 'trip'),
+        signedIn: true,
+        albums: albums,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('albumMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('albumRename')));
+    await tester.pumpAndSettle();
+    expect(find.text('Name the album'), findsOneWidget);
+    final field = find.descendant(
+      of: find.byKey(const Key('albumName')),
+      matching: find.byType(EditableText),
+    );
+    expect(tester.widget<EditableText>(field).controller.text, 'Trip');
+
+    await tester.enterText(find.byKey(const Key('albumName')), '   ');
+    await tester.tap(find.byKey(const Key('albumNameDone')));
+    await tester.pumpAndSettle();
+    expect(find.text('Name the album'), findsOneWidget);
+    expect(albums.renamed, isEmpty);
+
+    await tester.enterText(find.byKey(const Key('albumName')), 'x' * 100);
+    await tester.pump();
+    expect(tester.widget<EditableText>(field).controller.text, 'x' * 80);
+
+    await tester.enterText(find.byKey(const Key('albumName')), '  Rome  ');
+    await tester.tap(find.byKey(const Key('albumNameDone')));
+    await tester.pumpAndSettle();
+    expect(find.text('Name the album'), findsNothing);
+    expect(albums.renamed, ['Rome']);
+  });
+
   testWidgets('the viewer offers Remove only for what you added', (
     tester,
   ) async {

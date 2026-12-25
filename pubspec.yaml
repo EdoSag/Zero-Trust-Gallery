@@ -25,24 +25,24 @@ dependencies:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zero_trust_core
-      # The Core 1.4.0 commit. zt_sharing_ui and zt_suite_items reach the
+      # Core Dev for release D. zt_sharing_ui and zt_suite_items reach the
       # core by this commit, and pub needs all of them to name the core the
       # same way.
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+      ref: f96b1b04ff4959ab101ac30c538e87c3298838c2  # Core Dev for release D, not a release
   # Shared albums: invite by link or QR, join, members (Z24 shared spaces).
   # Same repository and commit as zero_trust_core.
   zt_sharing_ui:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_sharing_ui
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+      ref: f96b1b04ff4959ab101ac30c538e87c3298838c2  # Core Dev for release D, not a release
   # ZT Camera's vault items (CameraMedia), read with Camera's keys. Same
   # repository and commit as zero_trust_core.
   zt_suite_items:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_suite_items
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+      ref: f96b1b04ff4959ab101ac30c538e87c3298838c2  # Core Dev for release D, not a release
   flutter_riverpod: ^3.5.0
   supabase_flutter: ^2.9.0
   flutter_dotenv: ^6.0.1
@@ -64,7 +64,7 @@ dev_dependencies:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_release_checks
-      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+      ref: f96b1b04ff4959ab101ac30c538e87c3298838c2  # Core Dev for release D, not a release
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0

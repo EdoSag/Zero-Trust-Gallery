@@ -80,67 +80,24 @@ Future<File> sharedVideoFile(
   return f;
 }
 
-/// Asks for an album name. Null when cancelled.
+/// Asks for an album name with the suite's name dialog ([ztAskName]):
+/// trimmed, never empty, at most 80 characters. Null when cancelled.
 Future<String?> askAlbumName(
   BuildContext context, {
   String initial = '',
   required String action,
-}) => showDialog<String>(
-  context: context,
-  builder: (_) => _AlbumNameDialog(initial: initial, action: action),
-);
-
-class _AlbumNameDialog extends StatefulWidget {
-  const _AlbumNameDialog({required this.initial, required this.action});
-
-  final String initial;
-  final String action;
-
-  @override
-  State<_AlbumNameDialog> createState() => _AlbumNameDialogState();
-}
-
-class _AlbumNameDialogState extends State<_AlbumNameDialog> {
-  late final _name = TextEditingController(text: widget.initial);
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  void _done() {
-    final name = _name.text.trim();
-    if (name.isNotEmpty) Navigator.pop(context, name);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return AlertDialog(
-      title: Text(l.albumNameTitle),
-      content: TextField(
-        key: const Key('albumName'),
-        controller: _name,
-        autofocus: true,
-        maxLength: 80,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(hintText: l.albumNameHint),
-        onSubmitted: (_) => _done(),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l.cancel),
-        ),
-        TextButton(
-          key: const Key('albumNameDone'),
-          onPressed: _done,
-          child: Text(widget.action),
-        ),
-      ],
-    );
-  }
+}) {
+  final l = context.l10n;
+  return ztAskName(
+    context,
+    title: l.albumNameTitle,
+    hint: l.albumNameHint,
+    initial: initial,
+    action: action,
+    maxLength: 80,
+    fieldKey: const Key('albumName'),
+    actionKey: const Key('albumNameDone'),
+  );
 }
 
 /// Makes a new shared album (name, then how others will see this account).
